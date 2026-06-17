@@ -1,0 +1,596 @@
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    department VARCHAR(20),
+    salary INT
+);
+
+INSERT INTO Employees (emp_id, emp_name, department, salary)
+VALUES
+(101, 'Saran',  'IT',      55000),
+(102, 'Priya',  'HR',      45000),
+(103, 'Rahul',  'IT',      65000),
+(104, 'Kumar',  'Finance', 70000),
+(105, 'Anjali', 'HR',      60000);
+
+SELECT * FROM Employees;
+
+DELIMITER //
+
+CREATE PROCEDURE employ()
+BEGIN
+    SELECT * FROM Employees;
+END//
+
+DELIMITER ;
+
+CALL employ();
+
+DELIMITER //
+
+CREATE PROCEDURE name_salary()
+BEGIN
+    SELECT emp_name, salary
+    FROM Employees;
+END //
+
+DELIMITER ;
+
+CALL name_salary();
+
+DELIMITER //
+
+CREATE PROCEDURE dept()
+BEGIN
+    SELECT department
+    FROM Employees;
+END //
+
+DELIMITER ;
+
+CALL dept();
+
+DELIMITER //
+
+CREATE PROCEDURE emp_salary()
+BEGIN
+    SELECT *
+    FROM Employees
+    ORDER BY salary;
+END //
+
+DELIMITER ;
+
+CALL emp_salary();
+
+DELIMITER //
+
+CREATE PROCEDURE total_emp()
+BEGIN
+    SELECT COUNT(*)
+    FROM Employees;
+END //
+
+DELIMITER ;
+
+CALL total_emp();
+
+DELIMITER //
+
+CREATE PROCEDURE it_emp()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE department ='IT';
+END //
+
+DELIMITER ;
+
+CALL it_emp();
+
+DELIMITER //
+
+CREATE PROCEDURE sal()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE salary > 50000;
+END //
+
+DELIMITER ;
+
+CALL sal();
+
+DELIMITER //
+
+CREATE PROCEDURE hr_emp()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE department ='HR';
+END //
+
+DELIMITER ;
+
+CALL hr_emp();
+
+DELIMITER //
+
+CREATE PROCEDURE sal_range()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE salary
+    BETWEEN 45000 AND 65000;
+END //
+
+DELIMITER ;
+
+CALL sal_range();
+
+DELIMITER //
+
+CREATE PROCEDURE start_s()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_name
+    LIKE 's%';
+END //
+
+DELIMITER ;
+
+CALL start_s();
+
+DELIMITER //
+
+CREATE PROCEDURE dept_emp(
+    department_name VARCHAR(50)
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE department = department_name;
+END //
+
+DELIMITER ;
+
+CALL dept_emp('IT');
+
+DELIMITER //
+
+CREATE PROCEDURE Id_emp(
+    id INT
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_id = id;
+END //
+
+DELIMITER ;
+
+CALL Id_emp(101);
+
+DELIMITER //
+
+CREATE PROCEDURE sal_emp(
+    sal INT
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE salary > sal;
+END //
+
+DELIMITER ;
+
+CALL sal_emp(65000);
+
+DELIMITER //
+
+CREATE PROCEDURE emp_details(
+    empname VARCHAR(50)
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_name = empname;
+END //
+
+DELIMITER ;
+
+CALL emp_details('Priya');
+
+DELIMITER //
+
+CREATE PROCEDURE count_emp(
+    depart VARCHAR(50)
+)
+BEGIN
+    SELECT COUNT(*)
+    FROM Employees
+    WHERE department=depart;
+END //
+
+DELIMITER ;
+
+CALL count_emp('IT');
+
+DELIMITER //
+
+CREATE PROCEDURE dep_sal(
+    IN d_dept VARCHAR(50),
+    IN s_salary INT
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE department = d_dept
+    AND salary = s_salary;
+END //
+
+DELIMITER ;
+
+CALL dep_sal('HR', 45000);
+
+DELIMITER //
+
+CREATE PROCEDURE EmpsalRange(
+    IN min_sal INT,
+    IN max_sal INT
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE salary BETWEEN min_sal AND max_sal;
+END //
+
+DELIMITER ;
+
+CALL EmpsalRange(50000, 70000);
+
+DELIMITER //
+
+CREATE PROCEDURE EmployeeIdDept(
+    IN eid INT,
+    IN dept VARCHAR(20)
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_id = eid
+      AND department = dept;
+END //
+
+DELIMITER ;
+
+CALL EmployeeIdDept(104, 'Finance');
+
+DELIMITER //
+
+CREATE PROCEDURE EmployeeNameSalary(
+    IN ename VARCHAR(50),
+    IN sal INT
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_name = ename
+      AND salary = sal;
+END //
+
+DELIMITER ;
+
+CALL EmployeeNameSalary('Rahul', 65000);
+
+DELIMITER //
+
+CREATE PROCEDURE EmployeeDeptName(
+    IN dept VARCHAR(20),
+    IN ename VARCHAR(50)
+)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE department = dept
+      AND emp_name = ename;
+END //
+
+DELIMITER ;
+
+CALL EmployeeDeptName('IT', 'Rahul');
+
+DELIMITER //
+
+CREATE PROCEDURE AddEmployee(
+    IN eid INT,
+    IN ename VARCHAR(50),
+    IN dept VARCHAR(20),
+    IN sal INT
+)
+BEGIN
+    INSERT INTO Employees(emp_id, emp_name, department, salary)
+    VALUES(eid, ename, dept, sal);
+END //
+
+DELIMITER ;
+
+CALL AddEmployee(106, 'Sneha', 'Sales', 48000);
+
+DELIMITER //
+
+CREATE PROCEDURE InsertEmployee(
+    IN eid INT,
+    IN ename VARCHAR(50),
+    IN dept VARCHAR(20),
+    IN sal INT
+)
+BEGIN
+    INSERT INTO Employees
+    VALUES(eid, ename, dept, sal);
+END //
+
+DELIMITER ;
+
+CALL InsertEmployee(107, 'Varun', 'IT', 52000);
+
+DELIMITER //
+
+CREATE PROCEDURE AddHREmployee(
+    IN eid INT,
+    IN ename VARCHAR(50),
+    IN sal INT
+)
+BEGIN
+    INSERT INTO Employees(emp_id, emp_name, department, salary)
+    VALUES(eid, ename, 'HR', sal);
+END //
+
+DELIMITER ;
+
+CALL AddHREmployee(108, 'Deepa', 75000);
+
+CALL InsertEmployee(109, 'Arjun', 'Sales', 50000);
+
+CALL InsertEmployee(110, 'Harsha', 'IT', 58000);
+
+CALL InsertEmployee(111, 'Kiran', 'HR', 55000);
+
+DELIMITER //
+
+CREATE PROCEDURE InsertAndDisplay(
+    IN eid INT,
+    IN ename VARCHAR(50),
+    IN dept VARCHAR(20),
+    IN sal INT
+)
+BEGIN
+    INSERT INTO Employees(emp_id, emp_name, department, salary)
+    VALUES(eid, ename, dept, sal);
+
+    SELECT * FROM Employees;
+END //
+
+DELIMITER ;
+
+CALL InsertAndDisplay(112, 'Ravi', 'Finance', 68000);
+
+DELIMITER //
+
+CREATE PROCEDURE UpdateSalary(
+    IN eid INT,
+    IN newsalary INT
+)
+BEGIN
+    UPDATE Employees
+    SET salary = newsalary
+    WHERE emp_id = eid;
+END //
+
+DELIMITER ;
+
+CALL UpdateSalary(101, 60000);
+
+DELIMITER //
+
+CREATE PROCEDURE UpdateDepartment(
+    IN eid INT,
+    IN newdept VARCHAR(20)
+)
+BEGIN
+    UPDATE Employees
+    SET department = newdept
+    WHERE emp_id = eid;
+END //
+
+DELIMITER ;
+
+CALL UpdateDepartment(102, 'Finance');
+
+DELIMITER //
+
+CREATE PROCEDURE IncreaseITSalary()
+BEGIN
+    UPDATE Employees
+    SET salary = salary + 5000
+    WHERE department = 'IT';
+END //
+
+DELIMITER ;
+
+CALL IncreaseITSalary();
+
+DELIMITER //
+
+CREATE PROCEDURE UpdateEmployeeSalary(
+    IN eid INT,
+    IN newsalary INT
+)
+BEGIN
+    UPDATE Employees
+    SET salary = newsalary
+    WHERE emp_id = eid;
+END //
+
+DELIMITER ;
+
+CALL UpdateEmployeeSalary(103, 70000);
+
+DELIMITER //
+
+CREATE PROCEDURE UpdateEmployeeName(
+    IN eid INT,
+    IN newname VARCHAR(50)
+)
+BEGIN
+    UPDATE Employees
+    SET emp_name = newname
+    WHERE emp_id = eid;
+END //
+
+DELIMITER ;
+
+CALL UpdateEmployeeName(104, 'Ramesh');
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteEmployeeById(
+    IN eid INT
+)
+BEGIN
+    DELETE FROM Employees
+    WHERE emp_id = eid;
+END //
+
+DELIMITER ;
+
+CALL DeleteEmployeeById(101);
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteHREmployees()
+BEGIN
+    DELETE FROM Employees
+    WHERE department = 'HR';
+END //
+
+DELIMITER ;
+
+CALL DeleteHREmployees();
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteLowSalaryEmployees()
+BEGIN
+    DELETE FROM Employees
+    WHERE salary < 50000;
+END //
+
+DELIMITER ;
+
+CALL DeleteLowSalaryEmployees();
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteEmployeeByName(
+    IN ename VARCHAR(50)
+)
+BEGIN
+    DELETE FROM Employees
+    WHERE emp_name = ename;
+END //
+
+DELIMITER ;
+
+CALL DeleteEmployeeByName('Rahul');
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteAndDisplay(
+    IN eid INT
+)
+BEGIN
+    DELETE FROM Employees
+    WHERE emp_id = eid;
+
+    SELECT *
+    FROM Employees;
+END //
+
+DELIMITER ;
+
+CALL DeleteAndDisplay(105);
+
+DELIMITER //
+
+CREATE PROCEDURE HighestPaidEmployee()
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE salary = (
+        SELECT MAX(salary)
+        FROM Employees
+    );
+END //
+
+DELIMITER ;
+
+CALL HighestPaidEmployee();
+
+DELIMITER //
+
+CREATE PROCEDURE DepartmentAverageSalary()
+BEGIN
+    SELECT department,
+           AVG(salary) AS avg_salary
+    FROM Employees
+    GROUP BY department;
+END //
+
+DELIMITER ;
+
+CALL DepartmentAverageSalary();
+
+DELIMITER //
+
+CREATE PROCEDURE IncreaseSalaryByDept(
+    IN dept VARCHAR(20)
+)
+BEGIN
+    UPDATE Employees
+    SET salary = salary * 1.10
+    WHERE department = dept;
+END //
+
+DELIMITER ;
+
+CALL IncreaseSalaryByDept('IT');
+
+DELIMITER //
+
+CREATE PROCEDURE EmployeeCountByDept(
+    IN dept VARCHAR(20)
+)
+BEGIN
+    SELECT COUNT(*) AS employee_count
+    FROM Employees
+    WHERE department = dept;
+END //
+
+DELIMITER ;
+
+CALL EmployeeCountByDept('HR');
+
+DELIMITER //
+
+CREATE PROCEDURE DeleteEmployeesWithoutDept()
+BEGIN
+    DELETE FROM Employees
+    WHERE department IS NULL
+       OR department = '';
+END //
+
+DELIMITER ;
+
+CALL DeleteEmployeesWithoutDept();
